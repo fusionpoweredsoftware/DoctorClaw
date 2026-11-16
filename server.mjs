@@ -915,9 +915,20 @@ RULES:
 app.post('/api/chat', async (req, res) => {
   const { messages } = req.body;
 
+  // Trim context so long sessions don't slow down: keep recent turns,
+  // and truncate bulky older messages (e.g. command/file outputs).
+  const MAX_MSGS = config.max_history_messages || 30;
+  const MAX_OLD_CHARS = 2000;
+  const recent = (messages || []).slice(-MAX_MSGS);
+  const trimmed = recent.map((m, i) => {
+    const isLatest = i >= recent.length - 4;
+    if (isLatest || typeof m.content !== 'string' || m.content.length <= MAX_OLD_CHARS) return m;
+    return { ...m, content: m.content.slice(0, MAX_OLD_CHARS) + '\n...[truncated]' };
+  });
+
   const ollamaMessages = [
     { role: 'system', content: buildSystemPrompt() },
-    ...messages,
+    ...trimmed,
   ];
 
   try {
@@ -928,6 +939,7 @@ app.post('/api/chat', async (req, res) => {
         model: MODEL,
         messages: ollamaMessages,
         stream: true,
+        think: config.think ?? false,
       }),
     });
 
