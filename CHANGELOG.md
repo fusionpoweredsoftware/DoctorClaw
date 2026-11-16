@@ -4,6 +4,11 @@ All notable changes to DoctorClaw will be documented in this file.
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-11-16
+
+### Fixed
+- Slowdown in long sessions: chat history is trimmed before sending to Ollama, and thinking is disabled by default (`max_history_messages`, `think` config options).
+
 ## [1.0.0] - 2026-02-06
 
 ### Added
