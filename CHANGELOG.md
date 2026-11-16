@@ -4,6 +4,12 @@ All notable changes to DoctorClaw will be documented in this file.
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.0.2] - 2026-11-16
+
+### Fixed
+- Windows installer: `install.bat` now uses CRLF line endings and ASCII only, so cmd parses it correctly (dependencies install out of the box).
+- `install.sh` under Git Bash/MSYS/Cygwin now hands off to `install.bat` instead of failing.
+
 ## [1.0.1] - 2026-11-16
 
 ### Fixed

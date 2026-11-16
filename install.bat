@@ -1,9 +1,9 @@
 @echo off
 setlocal enabledelayedexpansion
 
-:: ── DoctorClaw Installer (Windows) ──────────────────────────────────────────
+:: -- DoctorClaw Installer (Windows) ------------------------------------------
 :: Installs Node.js if not found, runs npm install, and starts DoctorClaw.
-:: ─────────────────────────────────────────────────────────────────────────────
+:: -----------------------------------------------------------------------------
 
 title DoctorClaw Installer
 echo.
@@ -15,7 +15,7 @@ echo.
 set "SCRIPT_DIR=%~dp0"
 set "REQUIRED_NODE_MAJOR=18"
 
-:: ── Check Node.js ──────────────────────────────────────────────────────────
+:: -- Check Node.js ----------------------------------------------------------
 
 echo   Checking for Node.js...
 where node >nul 2>&1
@@ -48,7 +48,7 @@ if /i "%INSTALL_NODE%"=="n" (
     exit /b 1
 )
 
-:: ── Install Node.js ────────────────────────────────────────────────────────
+:: -- Install Node.js --------------------------------------------------------
 
 echo.
 echo   Downloading Node.js LTS installer...
@@ -105,7 +105,7 @@ for /f "tokens=1 delims=v" %%a in ('node -v') do set "NODE_VER=%%a"
 echo   [OK] Node.js v%NODE_VER% installed successfully
 echo.
 
-:: ── Install dependencies ───────────────────────────────────────────────────
+:: -- Install dependencies ---------------------------------------------------
 
 :check_deps
 cd /d "%SCRIPT_DIR%"
@@ -130,7 +130,7 @@ if exist "node_modules\.package-lock.json" (
     echo   [OK] Dependencies installed
 )
 
-:: ── Check Ollama ───────────────────────────────────────────────────────────
+:: -- Check Ollama -----------------------------------------------------------
 
 where ollama >nul 2>&1
 if %errorlevel% equ 0 (
@@ -197,7 +197,7 @@ if %errorlevel% equ 0 (
     echo.
 )
 
-:: ── Start ──────────────────────────────────────────────────────────────────
+:: -- Start ------------------------------------------------------------------
 
 echo.
 echo   --------------------------------------------------------

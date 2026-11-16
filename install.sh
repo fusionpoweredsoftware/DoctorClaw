@@ -35,6 +35,9 @@ detect_os() {
   case "$(uname -s)" in
     Linux*)  OS="linux" ;;
     Darwin*) OS="macos" ;;
+    MINGW*|MSYS*|CYGWIN*)
+      info "Windows (Git Bash) detected - handing off to install.bat..."
+      cd "$(dirname "$0")" && exec cmd //c install.bat ;;
     *)       fail "Unsupported operating system: $(uname -s). Use install.bat for Windows." ;;
   esac
   success "Detected OS: ${BOLD}${OS}${RESET}"
